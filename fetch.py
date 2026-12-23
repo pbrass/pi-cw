@@ -64,6 +64,9 @@ def fetch(dest, name):
 
     if ok(file):
         return
+    from check_deps import require
+
+    require(tools=("curl",))
     part = file.with_suffix(".part")
     urls = (
         [PRACTICE[name]["url"]]
@@ -93,6 +96,9 @@ def fetch(dest, name):
 
 
 if __name__ == "__main__":
+    from check_deps import require
+
+    require()
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("sets", nargs="+", choices=SETS)
     cli.add_argument("--data", type=Path, default=Path("data"))

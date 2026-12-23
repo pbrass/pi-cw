@@ -6,20 +6,43 @@ The target is a **Raspberry Pi Zero 2 W running 64-bit Linux**. Inference runs o
 
 [Benchmark results and limits](BENCHMARKS.md) · [Single-signal recordings](OFFLINE.md) · [Training, sources and evaluation](EVALUATION.md)
 
-## Start on the Pi
+## Quick start on Linux
 
-Use Python 3.11 or newer with an account that can clone this private repository. The commands below assume Raspberry Pi OS Lite (64-bit), Git and the Python venv package.
+Use **Python 3.11 or newer** and a 64-bit OS. Debian 12+, Ubuntu 24.04+ and Raspberry Pi OS Lite 64-bit (Bookworm or newer) are good starting points. On an apt-based system, install the prerequisites if needed.
+
+```sh
+sudo apt update
+sudo apt install git python3 python3-venv
+```
+
+Clone and run the two-station demo as your regular user. No compiler, radio hardware or account is needed.
 
 ```sh
 git clone https://github.com/pbrass/pi-cw.git
 cd pi-cw
-python3 -m venv .venv
+./setup.sh
 . .venv/bin/activate
-python -m pip install --only-binary=:all: -r requirements.txt
 python live.py wav demo.wav
 ```
 
+The installer creates a local `.venv`, installs prebuilt NumPy, SciPy and websockets packages, and checks that both models load. It leaves your system Python alone. Run it again to repair missing packages. In a fresh terminal run `. .venv/bin/activate` from the checkout, or substitute `.venv/bin/python` for `python` in the examples.
+
 The demo switches from a 655 Hz station sending `CQ CQ DE W4ABC K` to an 850 Hz reply of `W4ABC DE K7XYZ 5NN 73`. Add `--realtime` to pace replay or `--json` for machine-readable updates. WAV replay accepts 16-bit mono or stereo PCM at 6–96 kHz. For a single dominant station in a longer audio file, including compressed formats through FFmpeg, try `python decode.py --follow recording.mp3`.
+
+### Check your installation
+
+Run `.venv/bin/python check_deps.py` to check installed versions, imports and model files without downloading anything. If you prefer Make, `make` runs setup and `make check`, `make demo` and `make test` use the local environment without activation.
+
+| Problem | What to do |
+|---|---|
+| Python is missing or too old | Install a supported interpreter, then select it before the first setup, e.g. `PYTHON=python3.12 ./setup.sh`. |
+| Missing `venv` or `ensurepip` | On Debian or Ubuntu, install `python3-venv` or the version matching your interpreter, e.g. `python3.12-venv`. |
+| Pip reports no matching distribution | Check internet access, the package index and `python3 --version`. Use a 64-bit build with compatible wheels. Setup avoids lengthy source builds on the Pi. |
+| Missing or incompatible package after setup | Run `./setup.sh` again and use `.venv/bin/python`. If you changed interpreters, move the old `.venv` aside before rerunning setup. |
+| Missing `key.npz` or `time.npz` | Restore the missing file from the checkout. Keep any locally trained weights in a separate directory. |
+| Missing FFmpeg or curl | Use `sudo apt install ffmpeg` for compressed audio or `sudo apt install curl` for dataset downloads. The WAV demo and live receiver work without either tool. |
+
+The standard install includes the synthetic benchmark. The [recorded-audio checks](BENCHMARKS.md#reproduce) and [retraining](EVALUATION.md#reproduction) need additional packages on a workstation. After installing those, run `python check_deps.py --benchmarks` or `python check_deps.py --training` to verify them.
 
 ## Listen to a KiwiSDR
 

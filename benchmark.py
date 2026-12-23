@@ -6,6 +6,11 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", "rapidfuzz", models=True)
+
 from decode import decode
 from fetch import HELD, SETS
 from radio import audio, clip_pcm
@@ -171,4 +176,9 @@ if __name__ == "__main__":
         help="Save reference and predicted text locally for inspection",
     )
     cli.add_argument("--out", type=Path)
-    run(cli.parse_args())
+    args = cli.parse_args()
+    if set(args.sets).intersection({"valid", "test", "fast", "other"}):
+        require("pyarrow")
+    if set(args.sets).intersection({"arrl", "speedcheck"}):
+        require(tools=("ffmpeg",))
+    run(args)

@@ -64,7 +64,7 @@ The host ran Linux x86-64 on an AMD EPYC 9V74 with Python 3.12.16, NumPy 2.3.5 a
 
 Timing includes feeding and flushing, excludes synthesis, model loading, scoring and network transport, and carries processing backlog forward. Final flush has no deadline. Peak RSS includes earlier cases and synthesis. The Parquet overlay tool has substantially higher RAM needs than live listening.
 
-I also ran the CPU code under 64-bit ARM user-mode emulation with a Cortex-A53 CPU model, Debian arm64 Python 3.13, NumPy 2.2.4 and SciPy 1.15.3. All 39 tests run there passed. The full native suite has 44 passing tests, including five CLI subprocess tests. Emulation checks compatibility only. Use the [on-board benchmark](README.md#measure-simultaneous-capacity) to measure real-time capacity on a Pi.
+I also ran the CPU code under 64-bit ARM user-mode emulation with a Cortex-A53 CPU model, Debian arm64 Python 3.13, NumPy 2.2.4 and SciPy 1.15.3. All 39 tests run there passed. At the time of these benchmarks the native suite passed 44 tests, including five CLI subprocess tests. Emulation checks compatibility only. Use the [on-board benchmark](README.md#measure-simultaneous-capacity) to measure real-time capacity on a Pi.
 
 ## Reproduce
 

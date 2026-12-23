@@ -4,6 +4,11 @@ import re
 import sqlite3
 from itertools import groupby
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", "torch")
+
 import numpy as np
 import torch
 from fetch import HELD

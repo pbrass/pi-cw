@@ -41,6 +41,10 @@ if __name__ == "__main__":
     ):
         os.environ[name] = "1"
 
+    from check_deps import require
+
+    require("numpy", "scipy", "pyarrow", "rapidfuzz", models=True)
+
 import numpy as np
 from scipy import signal
 

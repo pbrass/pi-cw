@@ -4,7 +4,7 @@ A local decoder for International Morse audio. It estimates the pitch and sendin
 
 ## Try the two-operator demo
 
-Run these commands from the extracted folder. If you use uv, the first command handles Python dependencies automatically.
+Run these commands from the checkout. On Linux, the [quick start](README.md#quick-start-on-linux) sets up the same environment. If you use uv, the first command handles Python dependencies automatically.
 
 ```sh
 uv run decode.py --follow demo.wav

@@ -1,5 +1,10 @@
 """Train the key state estimator on real radio and simulated complex envelopes."""
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", "torch")
+
 import numpy as np
 from fetch import TRAIN
 from learn import opts, train

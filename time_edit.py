@@ -26,6 +26,9 @@ def main():
     import argparse
     from pathlib import Path
 
+    from check_deps import require
+
+    require("numpy", "scipy", "pyarrow", "rapidfuzz", models=True)
     import pyarrow.parquet as pq
     from rapidfuzz.distance.Levenshtein import distance
 

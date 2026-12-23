@@ -4,6 +4,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", models=True)
+
 import numpy as np
 from decode import decode, models
 from follow import follow

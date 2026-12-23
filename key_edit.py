@@ -33,6 +33,9 @@ def main():
 
     for env in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[env] = "1"
+    from check_deps import require
+
+    require("numpy", "scipy", models=True)
     from airtest import mixture
     from capacity import RATE, measure, score
     from stream import StreamDecoder

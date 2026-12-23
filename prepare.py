@@ -5,6 +5,11 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", "pyarrow")
+
 import numpy as np
 from fetch import HELD, SETS
 from radio import FPS, carrier, clip_pcm, features, mix

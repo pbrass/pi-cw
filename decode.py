@@ -10,6 +10,11 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+if __name__ == "__main__":
+    from check_deps import require
+
+    require("numpy", "scipy", models=True)
+
 import numpy as np
 from radio import FPS, KEY_DIL, TIME_DIL, audio, carrier, features, infer, mix
 from scipy import fft, signal
@@ -239,7 +244,13 @@ def main():
     args = p.parse_args()
     if args.follow and args.hz is not None:
         p.error("--follow retunes automatically, omit --hz")
+    if any(path.suffix.lower() != ".wav" for path in args.audio):
+        from check_deps import require
+
+        require(tools=("ffmpeg",))
     for path in args.audio:
+        if not path.is_file():
+            p.error(f"Audio file not found: {path}")
         if args.follow:
             from follow import follow
 

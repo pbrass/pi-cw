@@ -18,14 +18,13 @@ if __name__ == "__main__":
     ):
         os.environ[var] = "1"
 
-import numpy as np
-
+from check_deps import RUNTIME, require
 from key_edit import weight_flags
-from kiwi import KiwiError, blocks
-from stream import StreamDecoder
 
 
 def wave_blocks(path, duration=None, realtime=False):
+    import numpy as np
+
     with wave.open(str(path), "rb") as f:
         rate = f.getframerate()
         if f.getsampwidth() != 2 or f.getnchannels() not in (1, 2):
@@ -71,6 +70,8 @@ def display(rows, as_json, dial):
 
 
 def run(source, args):
+    from stream import StreamDecoder
+
     decoder = None
     gaps = 0
     packets = 0
@@ -206,7 +207,12 @@ def main():
     args = parser.parse_args()
     if args.duration is not None and args.duration <= 0:
         parser.error("Duration must be positive")
+    errors = (ValueError, OSError, wave.Error, EOFError)
     if args.mode == "kiwi":
+        require(*RUNTIME, models=True)
+        from kiwi import KiwiError, blocks
+
+        errors += (KiwiError,)
         if args.high is None:
             args.high = 4900
         password = os.getenv("KIWI_PASSWORD", "")
@@ -225,10 +231,11 @@ def main():
             timeout=args.timeout,
         )
     else:
+        require("numpy", "scipy", models=True)
         source = wave_blocks(args.path, args.duration, args.realtime)
     try:
         run(source, args)
-    except (KiwiError, ValueError, OSError, wave.Error, EOFError) as e:
+    except errors as e:
         parser.exit(1, f"pi-cw received an error: {e}\n")
 
 

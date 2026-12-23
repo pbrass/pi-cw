@@ -31,6 +31,10 @@ if __name__ == "__main__":
     ):
         os.environ[var] = "1"
 
+    from check_deps import require
+
+    require("numpy", "scipy", models=True)
+
 import numpy as np
 import scipy
 from scipy.optimize import linear_sum_assignment
