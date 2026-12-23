@@ -20,6 +20,7 @@ if __name__ == "__main__":
 
 import numpy as np
 
+from key_edit import weight_flags
 from kiwi import KiwiError, blocks
 from stream import StreamDecoder
 
@@ -90,6 +91,8 @@ def run(source, args):
                         history=args.history,
                         lag=args.lag,
                         wpm=args.wpm,
+                        baseline=args.baseline,
+                        force_edit=args.force_edit,
                     )
                     print(
                         f"{rate} Hz mono, {decoder.low:g}–{decoder.high:g} Hz audio, {decoder.limit} slots",
@@ -170,6 +173,7 @@ def main():
         action="store_true",
         help="Emit line-delimited JSON, one update per track",
     )
+    weight_flags(common)
     modes = parser.add_subparsers(dest="mode", required=True)
     kiwi = modes.add_parser(
         "kiwi", parents=[common], help="Receive one KiwiSDR USB passband"

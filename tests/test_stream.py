@@ -1,6 +1,7 @@
 """Check receiver state across packet boundaries and discontinuities."""
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -43,6 +44,18 @@ class StreamTests(unittest.TestCase):
             rows = dec.feed(samples) + dec.finish()
             self.assertEqual("".join(r["text"] for r in rows), "CQ")
 
+    def test_reacquire_after_fade_but_expire_after_silence(self):
+        dec = StreamDecoder()
+        tones = [(730.0, 20.0)]
+        with patch(
+            "stream.find_tones", side_effect=[tones, [], [], tones, [], [], [], tones]
+        ):
+            ids = []
+            for second in range(1, 9):
+                dec._track(np.zeros(18000), second)
+                ids.append([track.uid for track in dec.tracks])
+            self.assertEqual(ids, [[1], [1], [1], [1], [1], [1], [], [2]])
+
     def test_three_second_updates(self):
         message = "CQ CQ DE W1AW W1AW K"
         samples = _tone(_key(message, 30), 700)
@@ -53,6 +66,13 @@ class StreamTests(unittest.TestCase):
             self.assertEqual("".join(r["text"] for r in rows), message)
         dec = StreamDecoder(8000, pitches=[1200])
         self.assertEqual(dec.feed(samples) + dec.finish(), [])
+
+    def test_nearby_out_of_band_carrier(self):
+        x = _tone(_key("CQ DE W1AW K", 45), 700)
+        x += 2 * np.sin(2 * np.pi * 630 * np.arange(len(x)) / 8000)
+        dec = StreamDecoder(8000, low=650, high=1500)
+        rows = dec.feed(x) + dec.finish()
+        self.assertTrue(any(abs(r["hz"] - 700) < 2 for r in rows))
 
     def test_configuration_and_samples(self):
         for kwargs in (

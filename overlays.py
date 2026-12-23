@@ -20,6 +20,9 @@ to cover the band. A station can contain several operators. Scoring matches
 one track ID per station within 25 Hz and charges for extra tracks.
 Wall and CPU columns are seconds consumed per audio second. Peak memory
 includes Parquet loading and mixture generation.
+The --accelerate flag compresses the complete baseband streams, including
+the silence, by a factor of 1.5 before remixing. This is a stress test with
+artificially fast timing. It broadens the signal and its noise by 50%.
 Only the mixed PCM reaches the receiver. The JSON contains no audio or text.
 """
 
@@ -43,6 +46,7 @@ from scipy import signal
 
 from capacity import MAX_CER, RATE, TOLERANCE, measure, score
 from fetch import HELD, REV, SETS
+from key_edit import weight_flags
 from radio import RATE as SOURCE_RATE
 from radio import clip_pcm
 from stream import StreamDecoder
@@ -150,6 +154,18 @@ def pack(clips, count, seconds=30, seed=42):
     return stations
 
 
+def accelerate(stations):
+    """Retain identical source excerpts and text at 1.5 times playback speed."""
+    updated = []
+    for z, label in stations:
+        info = dict(label)
+        for key in ("wpm", "wpm_min", "wpm_max"):
+            info[key] *= 1.5
+        info["clip_s"] /= 1.5
+        updated.append((signal.resample_poly(z, 2, 3), info))
+    return updated
+
+
 def mix(stations):
     """Translate each station to its nominal frequency, sum and scale to 95% peak."""
     count = len(stations)
@@ -164,9 +180,11 @@ def mix(stations):
     return pcm.astype(np.float32), labels
 
 
-def evaluate(stations):
+def evaluate(stations, baseline=False, force_edit=False):
     pcm, labels = mix(stations)
-    decoder = StreamDecoder(RATE, channels=CHANNELS, step=STEP)
+    decoder = StreamDecoder(
+        RATE, channels=CHANNELS, step=STEP, baseline=baseline, force_edit=force_edit
+    )
     rows, timing = measure(pcm, decoder, STEP)
     metrics = score(labels, rows)
     for station, info in zip(metrics["stations"], labels, strict=True):
@@ -188,22 +206,32 @@ def main(argv=None):
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--counts", nargs="+", type=int, default=[1, 4, 8, 12, 16])
     parser.add_argument("--seconds", type=float, default=30)
+    parser.add_argument(
+        "--accelerate",
+        action="store_true",
+        help="Play packed baseband at 1.5x speed, shortening the specified duration by one third",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--json", type=Path, help="Write aggregate and per-station metrics"
     )
+    weight_flags(parser)
     args = parser.parse_args(argv)
     if not all(1 <= c <= CHANNELS for c in args.counts):
         parser.error(f"Station counts must be in 1–{CHANNELS}")
+    speedup = 1.5 if args.accelerate else 1.0
     config = {
+        "baseline": args.baseline,
+        "force_edit": args.force_edit,
         "source": "parsimo2010/cw-morse1",
         "revision": REV,
         "capture": HELD,
         "min_character_wpm": 60,
         "station_wpm": "clip-duration-weighted mean",
         "seed": args.seed,
-        "seconds": args.seconds,
-        "gap_s": GAP,
+        "seconds": args.seconds / speedup,
+        "speedup": speedup,
+        "gap_s": GAP / speedup,
         "source_hz": SOURCE_HZ,
         "cutoff_hz": CUTOFF,
         "band_hz": [LOW, HIGH],
@@ -218,9 +246,14 @@ def main(argv=None):
         stations = pack(
             load_clips(args.data), max(args.counts), args.seconds, args.seed
         )
+        if args.accelerate:
+            stations = accelerate(stations)
+            print("Accelerated playback at 1.5x speed")
         print(" N  Clips   OK Lost Spur Edits/Chars     CER   Worst    Wall     CPU")
         for n in args.counts:
-            r = evaluate(stations[:n])
+            r = evaluate(
+                stations[:n], baseline=args.baseline, force_edit=args.force_edit
+            )
             results.append(r)
             print(
                 f"{n:2} {r['clips']:6} {r['valid']:4} {r['missing']:4} {r['spurious']:4} "

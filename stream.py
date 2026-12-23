@@ -7,6 +7,7 @@ from scipy import fft, signal
 from scipy.ndimage import uniform_filter1d
 
 from decode import TEXT, classify, events, models, regularity
+from key_edit import edit_fast
 from radio import FPS, KEY_DIL, features, infer
 
 
@@ -23,9 +24,10 @@ class Track:
     cache: np.ndarray | None = None
     cache_at: float = 0.0
     factor: int = 1
+    use_edit: bool = False
 
 
-def find_tones(x, rate, low, high, separation, limit):
+def find_tones(x, rate, low, high, separation, limit, tracked=()):
     """Estimate carriers independently of decoder hints. Suppress keying sidebands."""
     n = int(round(rate * 0.25))
     if len(x) < n or not np.any(x):
@@ -41,17 +43,26 @@ def find_tones(x, rate, low, high, separation, limit):
         raise ValueError("Passband must span at least one FFT bin")
     peak = np.max(power[a:b])
     floor = max(np.median(power[a:b]), peak * 1.0e-4, 1.0e-17)
+    # A strong out-of-band signal must not suppress a nearby in-band peak.
+    search = power.copy()
+    search[:a] = search[b:] = 0
     peaks = signal.find_peaks(
-        power,
+        search,
         distance=max(1, int(separation / step)),
-        height=max(peak * 0.012, floor * 13),
+        height=max(peak * 0.006, floor * 7),
     )[0]
     peaks = peaks[(peaks >= a) & (peaks < b)]
     candidates = []
     for i in peaks[np.argsort(-power[peaks])]:
         side = max(4, round(46 / step))
         near = power[max(a, i - side) : min(b, i + side)]
-        if power[i] < 6 * np.median(near):
+        # Hysteresis is local to an existing, keyed carrier. A short fade
+        # should not force a new track ID or erase the timing history.
+        known = any(abs(i * step - hz) <= 8 for hz in tracked)
+        cutoff = max(peak * 0.012, floor * 13)
+        if not known and power[i] < cutoff:
+            continue
+        if power[i] < (3 if known else 6) * np.median(near):
             continue
         y = np.log(power[i - 1 : i + 2].clip(1.0e-20))
         k = 0.5 * (y[0] - y[2]) / min(-1.0e-7, y[0] + y[2] - 2 * y[1])
@@ -133,7 +144,7 @@ def _update_key(t, z, now, weights, ref, factor):
     return scores
 
 
-def symbols(t, z, now, weights, hint=None):
+def symbols(t, z, now, weights, hint=None, fast_weights=None):
     """Return (start, stop, character, word boundary) plus estimated WPM."""
     if len(z) < 12 or not np.any(z):
         return [], 0.0
@@ -146,7 +157,8 @@ def symbols(t, z, now, weights, hint=None):
         return [], 0.0
     factor = 2 if (hint or t.wpm) > 73 else 1
     for _ in range(2):
-        scores = _update_key(t, z, now, weights, ref, factor)
+        key = fast_weights if factor == 2 and fast_weights is not None else weights
+        scores = _update_key(t, z, now, key, ref, factor)
         pairs = events(scores, hint / factor if hint else None) / factor
         if len(pairs) < 2:
             return [], 0.0
@@ -156,7 +168,9 @@ def symbols(t, z, now, weights, hint=None):
             continue
         break
     # Reject unkeyed interference with irregular excursions between states.
-    if not 2.7 <= wpm <= 135 or (len(pairs) >= 8 and regularity(pairs, 1.2 / wpm) > 0.35):
+    if not 2.7 <= wpm <= 135 or (
+        len(pairs) >= 8 and regularity(pairs, 1.2 / wpm) > 0.35
+    ):
         return [], 0.0
     groups = []
     a = 0
@@ -189,6 +203,8 @@ class StreamDecoder:
         lag=1.5,
         history=6.0,
         wpm=None,
+        baseline=False,
+        force_edit=False,
     ):
         self.rate = int(rate)
         self.low = float(low)
@@ -222,6 +238,10 @@ class StreamDecoder:
         if len(set(self.pitches)) != len(self.pitches):
             raise ValueError("Duplicate fixed tone")
         self.weights = models()
+        if baseline and force_edit:
+            raise ValueError("Choose at most one override for high-speed weights")
+        self.force_edit = force_edit
+        self.fast_weights = None if baseline else edit_fast(self.weights)
         self.samples = 0
         self.count = 0
         self.max_active = 0
@@ -288,9 +308,21 @@ class StreamDecoder:
             self.high,
             30 if self.pitches else self.separation,
             64 if self.pitches else self.limit,
+            tracked=[t.hz for t in self.tracks if t.last >= 0.0],
         )
         lifetime = max(2.5, self.lag + self.step / self.rate)
-        self.tracks = [t for t in self.tracks if now - t.seen <= lifetime + 1.0e-6]
+        # Reconcile a returning carrier before expiring its track. The last
+        # spectrum spans more than a second, so an update time alone may
+        # overstate the actual length of a gap.
+        self.tracks = [
+            t
+            for t in self.tracks
+            if now - t.seen - duration <= lifetime + 1.0e-6
+            and (
+                now - t.seen <= lifetime + 1.0e-6
+                or any(abs(hz - t.hz) < 8 for hz, _ in tones)
+            )
+        ]
         for hz, snr in tones:
             if self.pitches:
                 nearest = min(self.pitches, key=lambda f: abs(f - hz))
@@ -323,7 +355,28 @@ class StreamDecoder:
         rows = []
         for t, z in zip(self.tracks, band):
             start = max(0, round((t.born - base) * FPS))
-            chars, wpm = symbols(t, z[start:], now, self.weights, self.wpm)
+            # Only apply the edit to fast signals with a neighbor inside
+            # the channelizer's +/-200 Hz baseband. Attenuating broad
+            # features can lose weak dots on an isolated station.
+            use_edit = self.fast_weights is not None and (
+                self.force_edit
+                or any(
+                    peer is not t and abs(peer.hz - t.hz) < FPS / 2
+                    for peer in self.tracks
+                )
+            )
+            if t.use_edit != use_edit:
+                t.use_edit = use_edit
+                if t.factor == 2:
+                    t.cache = None
+            chars, wpm = symbols(
+                t,
+                z[start:],
+                now,
+                self.weights,
+                self.wpm,
+                self.fast_weights if use_edit else None,
+            )
             if not chars:
                 continue
             text = ""

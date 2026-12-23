@@ -11,6 +11,7 @@ is the process high-water mark, including generation and earlier cases.
 import argparse
 import json
 import os
+import platform
 import resource
 import sys
 import time
@@ -31,9 +32,11 @@ if __name__ == "__main__":
         os.environ[var] = "1"
 
 import numpy as np
+import scipy
 from scipy.optimize import linear_sum_assignment
 
 from airtest import distance, mixture
+from key_edit import weight_flags
 from stream import StreamDecoder
 
 RATE = 12000
@@ -156,6 +159,8 @@ def run(count, speed, seed, args):
         step=args.step,
         lag=args.lag,
         history=args.history,
+        baseline=args.baseline,
+        force_edit=args.force_edit,
     )
     rows, timing = measure(pcm, decoder, args.step)
     return dict(count=count, speed=speed, seed=seed, **timing, **score(labels, rows))
@@ -170,6 +175,30 @@ def _summary(r):
         f"{r['cer']:7.2%} {r['worst_cer']:7.2%} "
         f"{r['wall_rtf']:6.3f} {r['cpu_rtf']:6.3f} {p95:>7} "
         f"{deadlines:>8} {r['rss_mib']:6.1f}"
+    )
+
+
+def passed(r):
+    return (
+        r["valid"] == r["count"]
+        and not r["missing"]
+        and not r["spurious"]
+        and r["updates"] > 0
+        and not r["missed_deadlines"]
+    )
+
+
+def system_info():
+    device = Path("/proc/device-tree/model")
+    return dict(
+        machine=platform.machine(),
+        system=platform.system(),
+        board=device.read_text(errors="replace").rstrip("\x00")
+        if device.is_file()
+        else None,
+        python=platform.python_version(),
+        numpy=np.__version__,
+        scipy=scipy.__version__,
     )
 
 
@@ -208,6 +237,7 @@ def main(argv=None):
     parser.add_argument(
         "--json", type=Path, help="Write configuration, results and per-station errors"
     )
+    weight_flags(parser)
     args = parser.parse_args(argv)
     try:
         for name, convert, _ in sweeps:
@@ -227,15 +257,24 @@ def main(argv=None):
             "  N  WPM   SEED  OK LOST SPUR PEAK     CER   WORST   WALL    CPU   p95ms   MISSED    MiB"
         )
         results = []
+        passes = defaultdict(dict)
         for count, speed, seed in product(args.counts, args.speeds, args.seeds):
             result = run(count, speed, seed, args)
+            result["passed"] = passed(result)
+            passes[speed][count] = passes[speed].get(count, True) and result["passed"]
             print(_summary(result), flush=True)
             if args.json:
                 results.append(result)
+        for speed, values in passes.items():
+            counts = [n for n, ok in values.items() if ok]
+            print(
+                f"{speed:g} WPM | largest passing count across all seeds: {max(counts, default='none')}"
+            )
         if args.json:
+            args.json.parent.mkdir(exist_ok=True, parents=True)
             with args.json.open("w", encoding="utf-8") as out:
                 json.dump(
-                    {"config": config, "results": results},
+                    {"config": config, "system": system_info(), "results": results},
                     out,
                     indent=2,
                     allow_nan=False,

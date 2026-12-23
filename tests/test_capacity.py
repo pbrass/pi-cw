@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from capacity import BLOCK, RATE, measure, score
+from capacity import BLOCK, RATE, measure, passed, score
 
 
 class CapacityTests(unittest.TestCase):
@@ -56,6 +56,20 @@ class CapacityTests(unittest.TestCase):
         labels = [{"hz": 500, "text": "A" * 20}]
         rows = [{"track": 1, "hz": 525, "text": "A" * 19}]
         self.assertEqual(score(labels, rows)["valid"], 1)
+
+    def test_throughput_and_copy_must_both_pass(self):
+        row = dict(
+            count=2, valid=2, updates=10, missed_deadlines=0, missing=0, spurious=0
+        )
+        self.assertTrue(passed(row))
+        for key, value in [
+            ("valid", 1),
+            ("updates", 0),
+            ("missed_deadlines", 1),
+            ("missing", 1),
+            ("spurious", 1),
+        ]:
+            self.assertFalse(passed({**row, key: value}))
 
     def test_deadlines_carry_backlog_and_exclude_flush(self):
         # Fake 1.4, 0.7 and 0.5 second updates. The second is still late.

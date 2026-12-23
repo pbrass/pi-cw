@@ -5,7 +5,18 @@ from unittest.mock import patch
 
 import numpy as np
 
-from overlays import GAP, HIGH, LOW, RATE, SOURCE_RATE, baseband, evaluate, mix, pack
+from overlays import (
+    GAP,
+    HIGH,
+    LOW,
+    RATE,
+    SOURCE_RATE,
+    accelerate,
+    baseband,
+    evaluate,
+    mix,
+    pack,
+)
 
 
 def tone(hz=705):
@@ -25,6 +36,15 @@ class OverlayTests(unittest.TestCase):
         np.testing.assert_allclose(a[400:-400], c[400:-400], atol=1e-3)
         with self.assertRaises(ValueError):
             baseband(np.zeros(SOURCE_RATE))
+
+    def test_accelerated_playback_keeps_the_reference(self):
+        station = pack([("CQ", 60, tone())], 1, seconds=2.4)
+        z, label = accelerate(station)[0]
+        self.assertEqual(len(z), round(1.6 * RATE))
+        self.assertEqual(label["text"], "CQ")
+        self.assertEqual(label["wpm"], 90)
+        self.assertEqual(station[0][1]["wpm"], 60)
+        self.assertAlmostEqual(label["clip_s"], 2.0 / 3)
 
     def test_prefix_no_repeats_and_whole_clips(self):
         clips = [(str(i), 60 + i, tone()) for i in range(12)]
