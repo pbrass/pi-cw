@@ -4,7 +4,7 @@ Copy several Morse transmissions from one KiwiSDR receiver slot. The receiver li
 
 The target is a **Raspberry Pi Zero 2 W running 64-bit Linux**. Inference runs on the CPU with two small convolutional networks, 18,894 parameters in total. The trained weights are in this repository. No GPU, online model service or training install is needed.
 
-[Benchmark results and limits](BENCHMARKS.md) · [Single-signal recordings](OFFLINE.md) · [Training, sources and evaluation](EVALUATION.md)
+[Benchmark results and limits](BENCHMARKS.md) · [Single-signal recordings](OFFLINE.md) · [Training, sources and evaluation](EVALUATION.md) · [License](#license)
 
 ## Quick start on Linux
 
@@ -95,10 +95,18 @@ The command-line programs limit numerical libraries to one thread. If embedding 
 
 ## Limits and tests
 
-The decoder assumes keyed International Morse on distinct tones. Overlapping frequencies, fading, a much stronger neighbor, clicky keying, long Farnsworth gaps, pitch changes and very short replies can cause missed, split or false text. An unknown group appears as `�`. There is no dictionary completing callsigns. A full track table can miss the start of a new station.
+The decoder assumes keyed International Morse on distinct tones. Overlapping frequencies, fading, a much stronger neighbor, clicky keying, long Farnsworth gaps, pitch changes and very short replies can cause missed, split or false text. An unknown group appears as `�`. There is no dictionary completing callsigns. A full track table can miss the start of a new station. Verify critical messages independently, especially during emergencies.
 
 ```sh
 python -m unittest discover -v
 ```
 
 The test suite runs offline. It includes a local WebSocket receiver, packet loss, WAV replay, irregular packet sizes, silence, fade recovery, speed changes and direct model-edit checks. Training and the optional recorded-audio benchmarks belong on a larger machine.
+
+## License
+
+Copyright 2026 the pi-cw contributors.
+
+The [Apache License, Version 2.0](LICENSE) covers the project's original code, documentation, trained weights (`key.npz` and `time.npz`), synthetic demo (`demo.wav`) and other original project files. You can use, modify and redistribute pi-cw, including commercially, under those terms. Sections 7–9 describe the warranty disclaimer, limits on liability and responsibilities of redistributors who offer additional warranties.
+
+Third-party dependencies, recordings, datasets and reference texts retain their own terms. See [data sources and credits](EVALUATION.md#data-provenance).
