@@ -171,10 +171,10 @@ def blocks(
     timestamp = (int(time.time()) + os.getpid()) & 0xFFFFFFFF
     uri = f"{'wss' if tls else 'ws'}://{host}:{port}/{timestamp}/SND"
     # Kiwi uses its own keepalive. websockets 15 added automatic pings and
-    # proxy discovery to the sync client. Connect directly as on version 14.
+    # proxy discovery to the sync client. Respect configured proxies.
     opts = {}
     if int(websockets.__version__.split(".")[0]) >= 15:
-        opts.update(proxy=None, ping_interval=None)
+        opts.update(ping_interval=None)
     try:
         ws = connect(
             uri,

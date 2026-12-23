@@ -90,7 +90,7 @@ def events(logit, wpm=None):
     return (pairs - 1 + a / (a - b)) / FPS
 
 
-def classify(pairs, weights, wpm=None):
+def classify(pairs, weights, wpm=None, *, timed=False):
     mark = pairs[:, 1] - pairs[:, 0]
     gap = np.r_[pairs[1:, 0] - pairs[:-1, 1], 0]
     x = encode(np.column_stack((mark, gap)), 1.2 / wpm if wpm else None)
@@ -118,6 +118,8 @@ def classify(pairs, weights, wpm=None):
     dot_ms = float(
         1000 * np.median(values if len(values) > 2 else mark / (1 + 2 * bit))
     )
+    if timed:
+        return bit, end, 1200 / dot_ms
     code = []
     parts = []
     for i in range(len(mark)):
