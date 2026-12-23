@@ -1,0 +1,15 @@
+Pool: 109286 clips, 1548238 marks
+Pool: 40000 clips, 1096592 marks
+time 20 loss 1.55375 elapsed 0.6
+time 250 loss 0.19947 elapsed 14.1
+time 500 loss 0.02948 elapsed 22.1
+time 750 loss 0.0257 elapsed 27.5
+time 1000 loss 0.02264 elapsed 32.0
+time 1250 loss 0.01935 elapsed 38.2
+time 1500 loss 0.02017 elapsed 42.3
+time 1750 loss 0.0187 elapsed 46.0
+time 2000 loss 0.01759 elapsed 50.3
+time 2250 loss 0.01739 elapsed 54.6
+time 2500 loss 0.016 elapsed 59.5
+time 2750 loss 0.01593 elapsed 64.1
+time 3000 loss 0.01528 elapsed 67.6

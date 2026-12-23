@@ -1,0 +1,4 @@
+-r requirements.txt
+torch>=2.6,<3
+pyarrow>=18
+rapidfuzz>=3.10

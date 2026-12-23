@@ -1,0 +1,146 @@
+{
+  "fast": {
+    "clips": 313,
+    "exact": 255,
+    "edits": 133,
+    "characters": 3120,
+    "cer": 0.0426282,
+    "seconds": 545.59
+  },
+  "test": {
+    "clips": 5556,
+    "exact": 4253,
+    "edits": 3236,
+    "characters": 38237,
+    "cer": 0.0846301,
+    "seconds": 21200.05
+  },
+  "other": {
+    "clips": 172,
+    "exact": 145,
+    "edits": 100,
+    "characters": 1075,
+    "cer": 0.0930233,
+    "seconds": 700.55
+  },
+  "valid": {
+    "clips": 4626,
+    "exact": 3612,
+    "edits": 2035,
+    "characters": 29227,
+    "cer": 0.0696274,
+    "seconds": 17904.68
+  },
+  "fast_50_clean": {
+    "clips": 100,
+    "exact": 100,
+    "edits": 0,
+    "characters": 1849,
+    "cer": 0.0,
+    "seconds": 549.02
+  },
+  "fast_50_radio": {
+    "clips": 100,
+    "exact": 100,
+    "edits": 0,
+    "characters": 1849,
+    "cer": 0.0,
+    "seconds": 548.8
+  },
+  "fast_60_clean": {
+    "clips": 100,
+    "exact": 100,
+    "edits": 0,
+    "characters": 1849,
+    "cer": 0.0,
+    "seconds": 463.52
+  },
+  "fast_60_radio": {
+    "clips": 100,
+    "exact": 99,
+    "edits": 1,
+    "characters": 1849,
+    "cer": 0.0005408,
+    "seconds": 463.33
+  },
+  "fast_80_clean": {
+    "clips": 100,
+    "exact": 100,
+    "edits": 0,
+    "characters": 1849,
+    "cer": 0.0,
+    "seconds": 356.64
+  },
+  "fast_80_radio": {
+    "clips": 100,
+    "exact": 99,
+    "edits": 2,
+    "characters": 1849,
+    "cer": 0.0010817,
+    "seconds": 356.5
+  },
+  "fast_100_clean": {
+    "clips": 100,
+    "exact": 100,
+    "edits": 0,
+    "characters": 1849,
+    "cer": 0.0,
+    "seconds": 292.51
+  },
+  "fast_100_radio": {
+    "clips": 100,
+    "exact": 92,
+    "edits": 13,
+    "characters": 1849,
+    "cer": 0.0070308,
+    "seconds": 292.4
+  },
+  "clean": {
+    "clips": 150,
+    "exact": 150,
+    "edits": 0,
+    "characters": 2838,
+    "cer": 0.0,
+    "seconds": 2024.71
+  },
+  "farnsworth": {
+    "clips": 150,
+    "exact": 150,
+    "edits": 0,
+    "characters": 2838,
+    "cer": 0.0,
+    "seconds": 3595.28
+  },
+  "noisy": {
+    "clips": 150,
+    "exact": 52,
+    "edits": 402,
+    "characters": 2838,
+    "cer": 0.141649,
+    "seconds": 2024.71
+  },
+  "irregular": {
+    "clips": 150,
+    "exact": 136,
+    "edits": 24,
+    "characters": 2838,
+    "cer": 0.0084567,
+    "seconds": 2034.79
+  },
+  "arrl": {
+    "clips": 11,
+    "exact": 11,
+    "edits": 0,
+    "characters": 14495,
+    "cer": 0.0,
+    "seconds": 8039.57
+  },
+  "speedcheck": {
+    "clips": 8,
+    "exact": 8,
+    "edits": 0,
+    "characters": 175,
+    "cer": 0.0,
+    "seconds": 28.27
+  }
+}

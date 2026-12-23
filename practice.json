@@ -1,0 +1,152 @@
+{
+  "260303_20.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_20.txt",
+    "sha256": "238b61ef84efbc53703c2de9edfb260ec7776e023386d2df56c2fc3cc8de63aa"
+  },
+  "260303_20WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_20WPM.mp3",
+    "sha256": "42b2c7b5e31cc72a49dd9381b09d23a9e58f3487dda77ff9124af817d9fa8978"
+  },
+  "260303_25.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_25.txt",
+    "sha256": "4539fa13b85678fff648ad84bbaa6cf79a06093be4c23f610eb1fee794b9b237"
+  },
+  "260303_25WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_25WPM.mp3",
+    "sha256": "94208ce156a3e549dc703a01f7d9419ffdd35ff5df2c28fdbee35197fa4b2d35"
+  },
+  "260303_30.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_30.txt",
+    "sha256": "6b43558a769a28d4aae87c04a5174dcc9b5759d6532d9d0726e3a958e90e485c"
+  },
+  "260303_30WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_30WPM.mp3",
+    "sha256": "de45486c67750bc5ea33072632353195b85f8d323febb853f7430d8214529fbf"
+  },
+  "260303_35.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_35.txt",
+    "sha256": "8051dd85344f2da4d03b186a7a89fb938f4adcc879c0c75bc9436688c0d1f9b8"
+  },
+  "260303_35WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_35WPM.mp3",
+    "sha256": "3e0fb7898bcdd668f1580fbabb9e96c4611d1898fa7ec3ab34a0c5f43f724f64"
+  },
+  "260303_40.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_40.txt",
+    "sha256": "22c48a5a12391616cd4a040b2497f319a89864637e87989a65246bb53c3ef6e0"
+  },
+  "260303_40WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260303_40WPM.mp3",
+    "sha256": "8b88de9ac57546468f7f1404d1d13f77f96f591626db505f33ada99870b46ed5"
+  },
+  "260304_05.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_05.txt",
+    "sha256": "4ad97cfa70e404b40bdf8e190e1bce8ad362cf011030e974cddbefa6d428b813"
+  },
+  "260304_05WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_05WPM.mp3",
+    "sha256": "2167fff29d628adb2a72eedcbe83f9577a7af3949d66d153d237e2a0e05ee63d"
+  },
+  "260304_075WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_075WPM.mp3",
+    "sha256": "0a8d42750062d86902129ee2268d353594eb71e4de6a0b922a48f72e9d47ea1d"
+  },
+  "260304_07_5.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_07_5.txt",
+    "sha256": "cae20fc48a81882ed580fbd70f08f8133fc7171b2fe71debc881ea1e748c1d26"
+  },
+  "260304_10.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_10.txt",
+    "sha256": "62695bc809a2ba2ff77b425b83b79c3ad5e9bb0f1c3d7b39342236b5433d4bc3"
+  },
+  "260304_10WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_10WPM.mp3",
+    "sha256": "8576c5e0a62d0f8b3848715b2a2ca0927dc3857761ed9fb9ebec76112b594c44"
+  },
+  "260304_13.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_13.txt",
+    "sha256": "84438188fff7656f1bef35c84c71b41cd1f815816fd9a7a87c5b9bffbbd24004"
+  },
+  "260304_13WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_13WPM.mp3",
+    "sha256": "b7db2eeaac3e1d5af5db7ba314380088384bd6dfe061187bbcaa7932268a0ab5"
+  },
+  "260304_15.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_15.txt",
+    "sha256": "041e751092ad0491668f8fa2d092049847e1333424c4e6c57419f0dfcfcda086"
+  },
+  "260304_15WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_15WPM.mp3",
+    "sha256": "f90f5ee3769d8c33f8771544cfcf869c923fd5fa536ca3a20c7eda5cf4603cdb"
+  },
+  "260304_18.txt": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_18.txt",
+    "sha256": "34c3cc7caf4113bd6d3f8453422f50e552c39fecfb0da6478718f622dddd95dd"
+  },
+  "260304_18WPM.mp3": {
+    "set": "arrl",
+    "url": "https://www.arrl.org/files/file/Morse/260304_18WPM.mp3",
+    "sha256": "4da90e2fed0a77d023ae5c9aaebca3a0917c7266304c01e45b85026437ac73de"
+  },
+  "paris_250_s.wav": {
+    "set": "speedcheck",
+    "url": "https://www.rufzxp.net/sounds/paris_250_s.wav",
+    "sha256": "c3410c452ea436d21be1412747779c83c836161353d9ef6a79e4f236b7b081ae"
+  },
+  "paris_300_s.wav": {
+    "set": "speedcheck",
+    "url": "https://www.rufzxp.net/sounds/paris_300_s.wav",
+    "sha256": "0e6aff5f40d8ec456f6f5b55da6f1ce59a40fc4b8052948889c26636439b04a5"
+  },
+  "paris_350_s.wav": {
+    "set": "speedcheck",
+    "url": "https://www.rufzxp.net/sounds/paris_350_s.wav",
+    "sha256": "edf24544a5d269b47772ec027b426ea80bcc468737678e0c518c0f002ff67c50"
+  },
+  "paris_400_s.wav": {
+    "set": "speedcheck",
+    "url": "https://www.rufzxp.net/sounds/paris_400_s.wav",
+    "sha256": "cc4f2e3bc5b4dd02e9de585e781159c26c68567c69db4945f7ac869bbaf8cacb"
+  },
+  "paris_500_s.wav": {
+    "set": "speedcheck",
+    "url": "https://www.rufzxp.net/sounds/paris_500_s.wav",
+    "sha256": "c21be9a05079d9c0df193cc110e74540fba808da965c98eeee6073b5dd012280"
+  },
+  "Motto_250BpM.mp3": {
+    "set": "speedcheck",
+    "url": "https://www.qsl.net/dk5ke/audio/Motto_250BpM.mp3",
+    "sha256": "79712446e231a3f13f39be6a71a622abbf0a36a11a8c02a3968800a2b950c244"
+  },
+  "Motto_300BpM.mp3": {
+    "set": "speedcheck",
+    "url": "https://www.qsl.net/dk5ke/audio/Motto_300BpM.mp3",
+    "sha256": "559b3c2b7fce0d4f3944e857d6fcae99352d592c83e9d43b17b04f2cea4c9770"
+  },
+  "Motto_375_5BpM.mp3": {
+    "set": "speedcheck",
+    "url": "https://www.qsl.net/dk5ke/audio/Motto_375_5BpM.mp3",
+    "sha256": "5f7aa59769f774bd720dd638a386120e9bc2340a94e6d9b3f7ddd17d17203aa6"
+  }
+}

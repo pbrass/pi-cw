@@ -1,0 +1,42 @@
+[
+  {
+    "file": "clips/train/hdsdr__00000.parquet",
+    "clips": 5003,
+    "frames": 4942363
+  },
+  {
+    "file": "clips/train/hdsdr__00003.parquet",
+    "clips": 3664,
+    "frames": 5373861
+  },
+  {
+    "file": "clips/train/hdsdr__00005.parquet",
+    "clips": 5353,
+    "frames": 5373637
+  },
+  {
+    "file": "clips/train/hdsdr__00009.parquet",
+    "clips": 3384,
+    "frames": 5373792
+  },
+  {
+    "file": "clips/train/historical__00001.parquet",
+    "clips": 6309,
+    "frames": 5370019
+  },
+  {
+    "file": "clips/train/hdsdr-faint__00000.parquet",
+    "clips": 2802,
+    "frames": 1887211
+  },
+  {
+    "file": "clips/train/hdsdr-swing__00000.parquet",
+    "clips": 3083,
+    "frames": 1959635
+  },
+  {
+    "file": "clips/train/wide__00000.parquet",
+    "clips": 6563,
+    "frames": 4223106
+  }
+]

@@ -1,0 +1,14 @@
+Training frame pools 34503624 6400000
+key 20 loss 0.5624 elapsed 0.4
+key 250 loss 0.15198 elapsed 5.3
+key 500 loss 0.11986 elapsed 10.1
+key 750 loss 0.11733 elapsed 16.5
+key 1000 loss 0.10938 elapsed 22.3
+key 1250 loss 0.10395 elapsed 29.1
+key 1500 loss 0.09782 elapsed 32.3
+key 1750 loss 0.10173 elapsed 34.9
+key 2000 loss 0.0967 elapsed 37.5
+key 2250 loss 0.09432 elapsed 40.8
+key 2500 loss 0.09106 elapsed 43.8
+key 2750 loss 0.09279 elapsed 46.9
+key 3000 loss 0.08645 elapsed 56.8
